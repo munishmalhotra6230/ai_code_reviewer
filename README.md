@@ -57,3 +57,64 @@ pip install -r requirements.txt
 ```
 
 Create `.env` file
+## Usage Examples
+
+### Example 1 — Bug Detection
+
+```python
+def divide(a, b):
+    return a / b
+
+result = divide(10, 0)
+print(result)
+```
+
+CodeLens will detect: ZeroDivisionError — no check for b=0
+
+---
+
+### Example 2 — Security Issue
+
+```python
+import sqlite3
+
+def get_user(username):
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+    query = "SELECT * FROM users WHERE username = '" + username + "'"
+    cursor.execute(query)
+    return cursor.fetchone()
+```
+
+CodeLens will detect: SQL Injection vulnerability — use parameterized queries
+
+---
+
+### Example 3 — Performance Issue
+
+```python
+def find_duplicates(lst):
+    duplicates = []
+    for i in range(len(lst)):
+        for j in range(len(lst)):
+            if i != j and lst[i] == lst[j]:
+                if lst[i] not in duplicates:
+                    duplicates.append(lst[i])
+    return duplicates
+```
+
+CodeLens will detect: O(n³) complexity — can be reduced to O(n) using sets
+
+---
+
+### Example 4 — Better Approach
+
+```python
+numbers = [1, 2, 3, 4, 5]
+squared = []
+for n in numbers:
+    squared.append(n ** 2)
+print(squared)
+```
+
+CodeLens will suggest: Use list comprehension — `squared = [n**2 for n in numbers]`
