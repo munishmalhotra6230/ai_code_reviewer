@@ -118,3 +118,8 @@ print(squared)
 ```
 
 CodeLens will suggest: Use list comprehension — `squared = [n**2 for n in numbers]`
+## Screenshots
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b8a824f5-218d-418a-89a7-8751d91cce00" />
+<img width="1920" height="1080" alt="Screenshot 2026-04-28 191812" src="https://github.com/user-attachments/assets/16415ac8-1ee7-4997-95c2-325e7e8afbea" />
+
+
